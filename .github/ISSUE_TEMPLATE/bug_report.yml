@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a startup, input or shutdown issue.
+title: "[Bug]: "
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: CK2, CK2Cyr and Windows versions.
+      placeholder: CK2 3.3.5.1, CK2Cyr 1.2, Windows 11
+    validations:
+      required: true
+  - type: input
+    id: translation
+    attributes:
+      label: Game localization or translation mod
+      description: Include the name or link to the mod.
+  - type: input
+    id: layout
+    attributes:
+      label: Keyboard layout
+      placeholder: Ukrainian (Enhanced), Russian, English
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Explain what you did and what happened. Include expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional information
+      description: Screenshots or error messages. Remove private information.

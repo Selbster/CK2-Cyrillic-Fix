@@ -1,0 +1,21 @@
+# Build and packaging output
+/build/
+/out/
+/stage/
+*.exe
+*.obj
+*.res
+*.pdb
+*.ilk
+*.lib
+*.exp
+*.zip
+SHA256SUMS.txt
+CMakeUserPresets.json
+
+# IDE and local files
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

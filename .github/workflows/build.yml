@@ -1,0 +1,36 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure (MSVC x64)
+        run: cmake -S . -B build -A x64
+      - name: Build
+        run: cmake --build build --config Release
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Package
+        shell: pwsh
+        run: |
+          cmake --install build --config Release --prefix stage
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -Path stage/* -DestinationPath CK2Cyr-windows-x64.zip
+          $hash = (Get-FileHash CK2Cyr-windows-x64.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  CK2Cyr-windows-x64.zip" | Set-Content -Encoding ascii SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CK2Cyr-windows-x64
+          path: |
+            CK2Cyr-windows-x64.zip
+            SHA256SUMS.txt
+          if-no-files-found: error
